@@ -40,7 +40,7 @@ $azureModule = new AzureKeyVaultModule(
 
 // a new access token will be generated for every run
 $token = $azureModule->createTokenBySharedSecret($tenantId, $appClientId, $appClientSecret);
-// alternativly you can remember you last access token
+// alternatively you can remember you last access token
 // this is a simple example using the file system. redis or memcache may be a better solution
 //if (file_exists(__DIR__ . '/token')) {
 //    $token = json_decode(file_get_contents(__DIR__ . '/token'), true);
@@ -51,7 +51,7 @@ $token = $azureModule->createTokenBySharedSecret($tenantId, $appClientId, $appCl
 //}
 $azureModule->setAccessToken($token['accessToken']);
 
-// note: this part is optional - we are trying to cache the certificiate here
+// note: this part is optional - we are trying to cache the certificate here
 // this example will only work with a single certificate
 //if (!file_exists('cer.crt')) {
 //    $cert = $azureModule->fetchCertificate();

@@ -61,7 +61,7 @@ $azureModule = new AzureKeyVaultModule(
 
 // a new access token will be generated for every run
 $token = $azureModule->createTokenBySharedSecret($tenantId, $appClientId, $appClientSecret);
-// alternativly you can remember you last access token
+// alternatively you can remember you last access token
 // this is a simple example using the file system. redis or memcache may be a better solution
 //if (file_exists(__DIR__ . '/token')) {
 //    $token = json_decode(file_get_contents(__DIR__ . '/token'), true);
@@ -76,7 +76,7 @@ $azureModule->setAccessToken($token['accessToken']);
 $certificate = $azureModule->fetchCertificate();
 $azureModule->setCertificate($certificate);
 
-// create a collection of trusted certificats:
+// create a collection of trusted certificates:
 $trustedCertificates = new Collection();
 foreach ($trustedCertificatesPaths as $trustedCertificatesPath) {
     $trustedCertificates->add(PemHelper::extractFromFile($trustedCertificatesPath));
